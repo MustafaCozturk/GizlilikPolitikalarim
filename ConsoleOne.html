@@ -16,7 +16,6 @@
   nav { display:flex; gap:8px; margin-bottom: 24px; }
   nav a { padding:6px 14px; border:1px solid var(--line); border-radius:999px;
           color:var(--fg); text-decoration:none; font-size:14px; }
-  nav a.active { background:var(--accent); border-color:var(--accent); color:#fff; }
   h1 { font-size: 26px; margin: 0 0 4px; }
   h2 { font-size: 19px; margin: 28px 0 8px; }
   p, li { color: var(--fg); }
@@ -24,7 +23,7 @@
   ul { padding-left: 22px; }
   a { color: var(--accent); }
   section[lang] { display: block; }
-  section.hidden { display: none; }
+  section { scroll-margin-top: 16px; }
   hr { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
 </style>
 </head>
@@ -194,26 +193,5 @@
 </section>
 </main>
 
-<script>
-(function () {
-  var tr = document.getElementById('tr'), en = document.getElementById('en');
-  var bTr = document.getElementById('btn-tr'), bEn = document.getElementById('btn-en');
-  var hr = document.querySelector('hr');
-  function show(lang) {
-    var isTr = lang === 'tr';
-    tr.classList.toggle('hidden', !isTr);
-    en.classList.toggle('hidden', isTr);
-    if (hr) hr.style.display = 'none';
-    bTr.classList.toggle('active', isTr);
-    bEn.classList.toggle('active', !isTr);
-    document.documentElement.lang = lang;
-  }
-  var start = location.hash === '#en' ? 'en' : location.hash === '#tr' ? 'tr'
-            : ((navigator.language || 'tr').toLowerCase().indexOf('tr') === 0 ? 'tr' : 'en');
-  show(start);
-  bTr.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#tr'); show('tr'); });
-  bEn.addEventListener('click', function (e) { e.preventDefault(); history.replaceState(null, '', '#en'); show('en'); });
-})();
-</script>
 </body>
 </html>
